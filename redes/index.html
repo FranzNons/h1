@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>holin’1 · Redes sociales y lanzamiento</title>
+<meta property="og:title" content="holin’1 · Redes sociales y lanzamiento">
+<meta property="og:description" content="Propuesta para Sergio Córdova y familia">
+<meta property="og:image" content="https://h1.santiagonavarro.cc/redes/img/og.jpg">
+<meta name="theme-color" content="#0D1A14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0D1A14;--light:#FAF9F6;--paper:#FFFFFF;--ink:#1A1F1C;--body:#4A524E;--muted:#6B736E;
+  --g1:#2F6B4F;--g2:#143D2B;--sand:#C9AE78;--sand2:#9C7F4A;--sandbg:#F4EFE4;--line:#E3E1DA;
+  --onDark:#F2F4F1;--onDarkBody:#BFD0C6;
+  --gg:linear-gradient(225deg,#2F6B4F,#143D2B);--gs:linear-gradient(225deg,#D6BD8A,#B39462);
+  --sh:0 12px 28px rgba(13,26,20,.10);--W:min(100vw,440px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E9E7E0}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{position:relative;width:var(--W);height:100svh;margin:0 auto;background:var(--light);overflow:hidden}
+.stories{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.stories::-webkit-scrollbar{display:none}
+.st{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;padding:46px 22px 96px;display:flex;flex-direction:column;background:var(--light)}
+.st.dark{background:linear-gradient(165deg,#1F4D3A 0%,#0D1A14 65%);color:var(--onDark)}
+
+/* barra de progreso y navegación */
+.prog{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:4px;padding:14px 14px 0}
+.prog button{flex:1;height:4px;border:0;border-radius:2px;background:rgba(26,31,28,.15);cursor:pointer;padding:0}
+.prog button.on{background:var(--g1)}
+.app.ondark .prog button{background:rgba(255,255,255,.25)}
+.app.ondark .prog button.on{background:var(--sand)}
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(250,249,246,0),var(--light) 40%)}
+.app.ondark .nav{background:linear-gradient(180deg,rgba(13,26,20,0),#0D1A14 40%)}
+.nav button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:999px;padding:13px 20px;cursor:pointer}
+.nav .prev{background:transparent;color:var(--muted)}
+.nav .next{background:var(--gg);color:#fff;box-shadow:var(--sh)}
+.app.ondark .nav .prev{color:var(--onDarkBody)}
+.app.ondark .nav .next{background:var(--gs);color:var(--ink)}
+.nav button:disabled{opacity:0;pointer-events:none}
+.nav .count{font-size:14px;font-weight:600;color:var(--muted)}
+.app.ondark .nav .count{color:var(--onDarkBody)}
+
+/* tipografía */
+.eb{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:12px}
+.eb::before{content:"";width:22px;height:22px;border-radius:7px;background:var(--gg);flex:none}
+.dark .eb{color:rgba(242,244,241,.62)}.dark .eb::before{background:var(--gs)}
+h2{font-size:27px;font-weight:700;letter-spacing:-.035em;line-height:1.12}
+h2 .soft{color:var(--muted)}
+h3{font-size:18px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.tx{font-size:15px;line-height:1.45;color:var(--body)}
+.sm{font-size:13px;line-height:1.4;color:var(--muted)}
+.mt{margin-top:22px}
+p,li{text-wrap:pretty}
+
+/* portada */
+.cover{padding:0 0 96px}
+.cover img{width:100%;height:46svh;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.cover .in{padding:8px 24px 0;display:flex;flex-direction:column;flex:1}
+.cover h1{font-size:64px;font-weight:800;letter-spacing:-.045em;line-height:1;margin-top:6px}
+.cover .sub{font-size:21px;font-weight:600;color:var(--sand);margin-top:10px}
+.cover .meta{font-size:15px;line-height:1.5;color:var(--onDarkBody);margin-top:auto}
+.cover .meta b{color:var(--onDark)}
+.hint{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sand);margin-top:18px}
+
+/* lanzamiento */
+.phs{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.phr{display:grid;grid-template-columns:88px 1fr;gap:16px;align-items:center}
+.phn{position:relative;width:88px;height:150px;border-radius:18px;background:var(--night);padding:5px;box-shadow:0 10px 22px rgba(13,26,20,.25)}
+.phn img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.phn::after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:55%;border-radius:0 0 14px 14px;background:linear-gradient(180deg,rgba(13,26,20,0),rgba(13,26,20,.85))}
+.phn span{z-index:1}
+.phn span{position:absolute;left:9px;right:6px;bottom:10px;font-size:10px;letter-spacing:-.01em;font-weight:800;color:#fff;line-height:1.1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.phr .k{font-size:12px;font-weight:700;color:var(--g1);text-transform:uppercase;letter-spacing:.06em}
+.phr h3{margin-top:4px}.phr .tx{margin-top:4px}
+
+/* línea de tiempo */
+.tl{position:relative;margin-top:22px;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 13px}
+.ev::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:6px;background:#fff;border:2px solid var(--g1)}
+.ev .w{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ev h3{font-size:16px;margin-top:2px}
+.ev .sm{margin-top:1px}
+.ev.hi{background:var(--gs);border-radius:16px;padding:12px 14px;margin:2px 0 13px -6px}
+.ev.hi::before{background:var(--sand2);border-color:var(--sand2);left:-15px;top:17px}
+.ev.hi .w{color:#4A3B1E}.ev.hi .sm{color:#3E3424}
+.ev.lim{border:2px solid var(--sand2);border-radius:16px;padding:10px 14px;margin:2px 0 13px -6px;background:var(--sandbg)}
+.ev.lim::before{left:-15px;top:15px;border-color:var(--sand2)}
+.ev.op::before{background:var(--ink);border-color:var(--ink)}
+
+/* mes */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:18px}
+.cal .dh{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding-bottom:2px}
+.cal .d{height:40px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:10px;color:var(--muted);padding:3px 5px;display:flex;flex-direction:column;justify-content:space-between}
+.cal .d b{align-self:center;font-size:9px;font-weight:800;padding:1px 5px;border-radius:6px}
+.cal .d.p{background:#E6EEE8;border-color:#CFE0D4}.cal .d.p b{color:var(--g2)}
+.cal .d.r{background:#EFE3C9;border-color:#E1CFA8}.cal .d.r b{color:#4A3B1E}
+.cal .d.e{background:transparent;border:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.stat .n{font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--g1)}
+.stat .n.s{color:var(--sand2)}
+.stat .l{font-size:14px;font-weight:700;margin-top:4px}
+.stat .sm{font-size:12px}
+
+/* pauta */
+.blk{border-radius:22px;padding:18px;margin-top:18px}
+.blk.a{background:var(--gg);color:var(--onDark);box-shadow:0 14px 30px rgba(13,26,20,.22)}
+.blk.b{background:var(--sandbg);border:2px dashed #CFC6B2}
+.blk .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.blk.a .k{color:var(--sand)}.blk.b .k{color:var(--sand2)}
+.blk h3{font-size:19px;margin-top:6px}
+.blk ul{margin-top:8px;padding-left:18px;font-size:14px;line-height:1.5}
+.blk.a ul{color:var(--onDarkBody)}.blk.b ul{color:var(--body)}
+.plus{text-align:center;font-size:26px;color:var(--muted);margin:6px 0 -8px}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow span{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:#fff;border:1px solid #E1D6C0}
+.flow i{font-style:normal;color:var(--sand2);font-size:14px}
+
+/* soporte web */
+.br{position:relative;margin-top:18px;height:186px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+.br .t{height:24px;background:#EEECE6}
+.br .lg{position:absolute;left:14px;top:32px;font-size:12px;font-weight:800;color:var(--g2)}
+.br .hero{position:absolute;left:14px;right:14px;top:52px;height:62px;border-radius:10px;background:var(--gg);padding:10px 12px;color:#fff}
+.br .hero b{font-size:15px}.br .hero span{display:block;font-size:10px;font-weight:600;color:var(--sand)}
+.br .pc{position:absolute;top:124px;width:calc((100% - 44px)/3);height:52px;border-radius:8px;background:#F1EFE9}
+.br .tag{position:absolute;top:128px;right:20px;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--gs)}
+.br .co{position:absolute;width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.it{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start}
+.it .no{width:24px;height:24px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.it h3{font-size:16px}
+.badge{margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--sandbg);border:1px solid #E1D6C0}
+.badge .h{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--g1)}
+.badge b{display:block;font-size:14px;margin-top:2px}
+.badge .sm{margin-top:4px}
+
+/* paquetes */
+.pk{border-radius:22px;padding:18px 20px;margin-top:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.pk .k{font-size:13px;font-weight:700;color:var(--g1)}
+.pk .amt{font-size:42px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.pk .per{font-size:13px;font-weight:600;color:var(--muted)}
+.pk ul{margin-top:10px;padding-left:18px;font-size:14px;line-height:1.55;color:var(--body)}
+.pk.hi{background:var(--gg);border:0;color:var(--onDark);box-shadow:0 16px 32px rgba(13,26,20,.24)}
+.pk.hi .k{color:var(--sand)}.pk.hi .per,.pk.hi ul{color:var(--onDarkBody)}
+
+/* condiciones */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sh)}
+.ic{width:40px;height:40px;border-radius:13px;background:var(--gg);display:flex;align-items:center;justify-content:center;flex:none}
+.ic.s{background:var(--gs)}
+.ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile .big{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:12px}
+.tile .sm{margin-top:4px;color:var(--body)}
+
+/* forma de trabajo */
+.steps{display:flex;flex-direction:column;margin-top:20px}
+.sp{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.sp.hi{background:var(--gg);border:0;color:var(--onDark)}
+.sp.hi .ic{background:var(--gs)}.sp.hi .sm{color:var(--onDarkBody)}
+.sp .sm{margin-top:3px;color:var(--body)}
+.arr{text-align:center;color:#B9B3A6;font-size:16px;line-height:1;padding:4px 0}
+
+/* plataformas */
+.pls{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.pl{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px}
+.pl h3{font-size:15px}
+.pl .sm{font-size:12.5px;margin-top:1px}
+.pl .acc{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E6EEE8;color:var(--g2);margin-top:5px}
+.pl .acc.s{background:var(--sandbg);color:#5C4A28}
+
+/* resumen */
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.rw{border-radius:18px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rw.a{background:var(--gg);color:var(--onDark)}
+.rw.b{background:#fff;border:1px solid var(--line)}
+.rw .w{font-size:15px;font-weight:700}
+.rw .sm{font-size:12px;margin-top:2px}
+.rw.a .sm{color:var(--onDarkBody)}
+.rw .v{font-size:17px;font-weight:800;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.rw .v small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.rw.a .v small{color:var(--onDarkBody)}
+
+/* cierre */
+.end{justify-content:center}
+.end h2{font-size:44px;color:var(--onDark)}
+.end .tx{color:var(--onDarkBody);font-size:17px;margin-top:14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;padding:15px 22px;border-radius:999px;background:var(--gs);color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;align-self:flex-start}
+.sign{font-size:14px;color:var(--onDarkBody);margin-top:36px}
+.sign b{color:var(--onDark)}
+@media (max-height:780px){
+h2{font-size:24px}.st{padding-top:40px}
+.phs{gap:10px;margin-top:16px}.phr{grid-template-columns:80px 1fr}.phn{width:80px;height:124px}.phr .tx{font-size:14px}
+.tl{margin-top:16px}.ev{padding-bottom:8px}.ev.hi,.ev.lim{padding:8px 12px;margin-bottom:8px}.ev.hi::before{top:13px}.ev.lim::before{top:11px}
+.blk{padding:14px;margin-top:12px}.blk ul{font-size:13.5px}
+.pls{gap:6px;margin-top:14px}.pl{padding:8px 11px;align-items:center}.pl .sm{display:none}.pl .acc{margin-top:3px}
+.mt{margin-top:14px}.cal .d{height:36px}.stats{margin-top:12px}
+.br{height:170px}.items{gap:8px;margin-top:12px}.badge{margin-top:12px;padding:12px 14px}
+}
+@media (min-width:500px){.app{box-shadow:0 0 0 1px rgba(0,0,0,.04),0 30px 80px rgba(0,0,0,.12)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M11 20V5M17 20v-7M3 20h18"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></symbol>
+</svg>
+
+<div class="app ondark" id="app">
+<div class="prog" id="prog"></div>
+<main class="stories" id="stories">
+
+<section class="st dark cover" data-dark>
+<img src="img/cover.jpg" alt="Vista cenital de un green con dos trampas de arena">
+<div class="in">
+<p class="eb">Propuesta · Redes sociales</p>
+<h1>holin’1</h1>
+<p class="sub">Redes sociales y lanzamiento</p>
+<p class="hint">Desliza o toca “Siguiente” →</p>
+<p class="meta">Para <b>Sergio Córdova y&nbsp;familia</b><br>Por Santiago Navarro</p>
+</div>
+</section>
+
+<section class="st">
+<p class="eb">El lanzamiento</p>
+<h2>Primero expectativa, <span class="soft">después la&nbsp;apertura.</span></h2>
+<div class="phs">
+<div class="phr"><div class="phn"><img src="img/expectativa.jpg" alt="Golfistas en un green visto desde lo alto"><span>Próximamente</span></div><div><p class="k">Antes de abrir</p><h3>Expectativa</h3><p class="tx">Con el producto ya hecho, se presenta la marca y la fecha.</p></div></div>
+<div class="phr"><div class="phn"><img src="img/apertura.jpg" alt="Bolsas de compra amarillas sobre una banda transportadora"><span>Ya disponible</span></div><div><p class="k">El día de apertura</p><h3>Apertura</h3><p class="tx">Abre la tienda con la edición limitada y numerada.</p></div></div>
+<div class="phr"><div class="phn"><img src="img/mes.jpg" alt="Vista cenital de un green"><span>Nuevo reel</span></div><div><p class="k">Cada mes</p><h3>Ritmo constante</h3><p class="tx">Contenido nuevo y anuncios activos.</p></div></div>
+</div>
+<p class="sm mt">Ejemplos ilustrativos.</p>
+</section>
+
+<section class="st">
+<p class="eb">Calendario de ejemplo</p>
+<h2>Cuándo arrancar las redes, <span class="soft">si empezamos en&nbsp;enero.</span></h2>
+<div class="tl">
+<div class="ev"><p class="w">Enero – febrero</p><h3>Marca e identidad</h3><p class="sm">8 semanas</p></div>
+<div class="ev"><p class="w">Marzo</p><h3>Feria en China y producción del drop</h3><p class="sm">Tiempo de producción por confirmar</p></div>
+<div class="ev hi"><p class="w">1 de abril · Escenario ideal</p><h3>Arrancan las redes</h3><p class="sm">6 semanas de expectativa antes de abrir</p></div>
+<div class="ev"><p class="w">Abril</p><h3>Tienda en línea</h3><p class="sm">4 semanas</p></div>
+<div class="ev lim"><p class="w">1 de mayo · Fecha límite</p><h3>Último momento para arrancar</h3><p class="sm">2 semanas antes de la apertura</p></div>
+<div class="ev op"><p class="w">Mediados de mayo</p><h3>Apertura de la tienda</h3></div>
+</div>
+<p class="sm">Fechas de ejemplo: la producción y la apertura dependen de los tiempos del primer drop.</p>
+</section>
+
+<section class="st">
+<p class="eb">Qué incluye cada mes</p>
+<h2>Así se ve un mes <span class="soft">de holin’1 en&nbsp;redes.</span></h2>
+<div class="cal" id="cal"></div>
+<div class="stats">
+<div class="stat"><p class="n">8</p><p class="l">publicaciones</p><p class="sm">Fotos y diseños</p></div>
+<div class="stat"><p class="n s">4</p><p class="l">reels</p><p class="sm">Videos cortos</p></div>
+<div class="stat"><p class="n">3</p><p class="l">campañas</p><p class="sm">Anuncios activos</p></div>
+<div class="stat"><p class="n">1</p><p class="l">reporte</p><p class="sm">Con reunión al cierre</p></div>
+</div>
+</section>
+
+<section class="st">
+<p class="eb">Anuncios</p>
+<h2>Nosotros creamos los&nbsp;anuncios; <span class="soft">la&nbsp;inversión va directo a&nbsp;Meta.</span></h2>
+<div class="blk a"><p class="k">Incluido en el paquete</p><h3>Creación y manejo de campañas</h3><ul><li>Diseñamos los anuncios</li><li>Elegimos a quién mostrarlos</li><li>Medimos y ajustamos</li></ul></div>
+<p class="plus">+</p>
+<div class="blk b"><p class="k">Aparte · directo a Meta</p><h3>Inversión en anuncios (pauta)</h3><ul><li>Lo que Meta cobra por mostrar los anuncios</li><li>Les recomendaremos un monto antes del lanzamiento</li></ul><div class="flow"><span>Su tarjeta</span><i>→</i><span>Meta</span><i>→</i><span>Instagram y Facebook</span></div></div>
+</section>
+
+<section class="st">
+<p class="eb">Soporte técnico web</p>
+<h2>Soporte técnico web, <span class="soft">la tienda siempre al&nbsp;día.</span></h2>
+<div class="br">
+<div class="t"></div><p class="lg">holin’1</p>
+<div class="hero"><b>Temporada 1</b><span>Edición limitada</span></div>
+<div class="pc" style="left:14px"></div><div class="pc" style="left:calc(14px + (100% - 44px)/3 + 8px)"></div><div class="pc" style="right:14px"></div>
+<p class="tag">-20%</p>
+<p class="co" style="left:6px;top:118px">1</p><p class="co" style="right:6px;top:46px">2</p><p class="co" style="right:6px;top:150px">3</p>
+</div>
+<div class="items">
+<div class="it"><p class="no">1</p><div><h3>Productos al día</h3><p class="sm">Altas, precios, tallas y existencias.</p></div></div>
+<div class="it"><p class="no">2</p><div><h3>Banners de temporada</h3><p class="sm">Lanzamientos, Buen Fin y fechas especiales.</p></div></div>
+<div class="it"><p class="no">3</p><div><h3>Promociones</h3><p class="sm">Códigos de descuento y envío gratis.</p></div></div>
+</div>
+<div class="badge"><p class="h">20 horas al mes</p><b>Para una landing completa o varias solicitudes</b><p class="sm">Servicio que se cotiza aparte, incluido en el paquete Redes + soporte técnico web.</p></div>
+</section>
+
+<section class="st">
+<p class="eb">Paquetes</p>
+<h2>Dos paquetes, <span class="soft">según lo que&nbsp;necesiten.</span></h2>
+<div class="pk"><p class="k">Redes sociales</p><p class="amt">$18,000</p><p class="per">+ IVA al mes</p><ul><li>8 publicaciones y 4 reels</li><li>3 campañas de anuncios</li><li>Reporte y reunión mensual</li></ul></div>
+<div class="pk hi"><p class="k">Redes + soporte técnico web</p><p class="amt">$20,000</p><p class="per">+ IVA al mes</p><ul><li>Todo lo de redes sociales</li><li>20 horas de soporte técnico web</li><li>Un solo contacto para todo</li></ul></div>
+</section>
+
+<section class="st">
+<p class="eb">Condiciones</p>
+<h2>Condiciones claras <span class="soft">desde el&nbsp;inicio.</span></h2>
+<div class="tiles">
+<div class="tile"><div class="ic"><svg><use href="#i-check"/></svg></div><p class="big">Día 1</p><p class="sm">Pago por adelantado de cada mes, con factura.</p></div>
+<div class="tile"><div class="ic s"><svg><use href="#i-clock"/></svg></div><p class="big">3 meses</p><p class="sm">Plazo mínimo para lanzar, medir y ajustar.</p></div>
+<div class="tile"><div class="ic"><svg><use href="#i-lock"/></svg></div><p class="big">A su nombre</p><p class="sm">Redes, anuncios y Shopify son de ustedes.</p></div>
+<div class="tile"><div class="ic s"><svg><use href="#i-gear"/></svg></div><p class="big">30 días</p><p class="sm">De aviso para cambiar de paquete o pausar.</p></div>
+</div>
+</section>
+
+<section class="st">
+<p class="eb">Forma de trabajo</p>
+<h2>Un solo contacto, <span class="soft">de principio a&nbsp;fin.</span></h2>
+<div class="steps">
+<div class="sp"><div class="ic"><svg><use href="#i-chat"/></svg></div><div><h3>Grupo de WhatsApp</h3><p class="sm">Dudas y avisos en un solo lugar.</p></div></div>
+<p class="arr">↓</p>
+<div class="sp"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><h3>Calendario del mes</h3><p class="sm">Lo aprueban antes de publicar.</p></div></div>
+<p class="arr">↓</p>
+<div class="sp"><div class="ic"><svg><use href="#i-send"/></svg></div><div><h3>Publicación y anuncios</h3><p class="sm">En Instagram y Facebook.</p></div></div>
+<p class="arr">↓</p>
+<div class="sp hi"><div class="ic"><svg><use href="#i-chart"/></svg></div><div><h3>Reporte y reunión</h3><p class="sm">Resultados y ajustes al cerrar el mes.</p></div></div>
+</div>
+</section>
+
+<section class="st">
+<p class="eb">Plataformas</p>
+<h2>Las plataformas que compartiremos, <span class="soft">con acceso para&nbsp;ustedes.</span></h2>
+<div class="pls">
+<div class="pl"><div class="ic"><svg><use href="#i-users"/></svg></div><div><h3>Meta Business Suite</h3><p class="sm">Instagram y Facebook: publicaciones y mensajes.</p><p class="acc">Cuenta de ustedes</p></div></div>
+<div class="pl"><div class="ic"><svg><use href="#i-bolt"/></svg></div><div><h3>Administrador de anuncios</h3><p class="sm">Campañas, inversión y resultados.</p><p class="acc">Cuenta de ustedes</p></div></div>
+<div class="pl"><div class="ic"><svg><use href="#i-globe"/></svg></div><div><h3>Shopify</h3><p class="sm">Tienda, productos, pedidos y ventas.</p><p class="acc">Cuenta de ustedes</p></div></div>
+<div class="pl"><div class="ic s"><svg><use href="#i-cloud"/></svg></div><div><h3>Google Drive</h3><p class="sm">Calendario del mes, archivos y reportes.</p><p class="acc s">Carpeta compartida</p></div></div>
+<div class="pl"><div class="ic s"><svg><use href="#i-play"/></svg></div><div><h3>Google Meet</h3><p class="sm">Reunión mensual de resultados.</p><p class="acc s">Invitación por correo</p></div></div>
+<div class="pl"><div class="ic s"><svg><use href="#i-chat"/></svg></div><div><h3>WhatsApp</h3><p class="sm">Dudas y avisos del día a día.</p><p class="acc s">Grupo compartido</p></div></div>
+</div>
+</section>
+
+<section class="st">
+<p class="eb">Resumen</p>
+<h2>El proyecto completo, <span class="soft">en&nbsp;números.</span></h2>
+<div class="rows">
+<div class="rw a"><div><p class="w">Marca y tienda en línea</p><p class="sm">Una sola vez, en dos etapas</p></div><p class="v">$35,000<small>+ IVA</small></p></div>
+<div class="rw a"><div><p class="w">Redes sociales</p><p class="sm">Cada mes, desde el lanzamiento</p></div><p class="v">$18,000 o $20,000<small>+ IVA al mes</small></p></div>
+<div class="rw b"><div><p class="w">Inversión en anuncios</p><p class="sm">Directo a Meta, cada mes</p></div><p class="v">Por recomendar</p></div>
+<div class="rw b"><div><p class="w">Shopify</p><p class="sm">Directo a Shopify, cada mes</p></div><p class="v">$399<small>al mes</small></p></div>
+</div>
+</section>
+
+<section class="st dark end" data-dark>
+<h2>¿Lo platicamos?</h2>
+<p class="tx">Con su visto bueno, armamos juntos el calendario del lanzamiento.</p>
+<a class="cta" href="https://h1.santiagonavarro.cc/">Ver la propuesta de marca →</a>
+<p class="sign"><b>Santiago Navarro</b> · Dirección creativa y copywriting</p>
+</section>
+
+</main>
+<nav class="nav">
+<button class="prev" id="prev" aria-label="Anterior">← Anterior</button>
+<span class="count" id="count">1 / 12</span>
+<button class="next" id="next" aria-label="Siguiente">Siguiente →</button>
+</nav>
+</div>
+
+<script>
+(function(){
+  // calendario del mes
+  var cal=document.getElementById('cal'), posts=[2,5,9,12,16,19,23,26], reels=[7,14,21,28];
+  ['L','M','M','J','V','S','D'].forEach(function(d){var p=document.createElement('p');p.className='dh';p.textContent=d;cal.appendChild(p);});
+  for(var i=1;i<=35;i++){var c=document.createElement('div');
+    if(i>30){c.className='d e';}else{var t=posts.indexOf(i)>-1?'p':(reels.indexOf(i)>-1?'r':'');c.className='d '+t;
+      c.innerHTML='<span>'+i+'</span>'+(t==='p'?'<b>Post</b>':t==='r'?'<b>Reel</b>':'');}
+    cal.appendChild(c);}
+
+  var app=document.getElementById('app'), box=document.getElementById('stories'), st=[].slice.call(box.children),
+      prog=document.getElementById('prog'), prev=document.getElementById('prev'), next=document.getElementById('next'),
+      count=document.getElementById('count'), n=st.length, cur=0;
+  st.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Ir a la pantalla '+(i+1));b.onclick=function(){go(i)};prog.appendChild(b);});
+  var bars=[].slice.call(prog.children);
+  function go(i){i=Math.max(0,Math.min(n-1,i));box.scrollTo({left:i*box.clientWidth,behavior:'smooth'});}
+  function paint(i){cur=i;bars.forEach(function(b,k){b.classList.toggle('on',k<=i)});
+    prev.disabled=i===0;next.disabled=i===n-1;count.textContent=(i+1)+' / '+n;
+    app.classList.toggle('ondark',st[i].hasAttribute('data-dark'));}
+  var raf;box.addEventListener('scroll',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){
+    var i=Math.round(box.scrollLeft/box.clientWidth);if(i!==cur)paint(i);});},{passive:true});
+  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  window.addEventListener('resize',function(){box.scrollLeft=cur*box.clientWidth;});
+  paint(0);
+})();
+</script>
+</body>
+</html>
